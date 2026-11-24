@@ -3,9 +3,16 @@ package UI;
 import Service.RestaurantService;
 import dto.DeliveryOrder;
 import dto.Food;
+import dto.Order;
+import dto.StoreOrder;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 import dto.OrderType;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Scanner;
 
 public class RestaurantMain {
@@ -27,11 +34,15 @@ public class RestaurantMain {
 
             switch (menu){
                 case 1:
-
+                    registerFood();
                 case 2:
+                    showFood();
                 case 3:
+                    order();
                 case 4:
+                    showOrders();
                 case 5:
+                    shoeSales();
                 case 0:
 
             }
@@ -67,7 +78,7 @@ public class RestaurantMain {
         System.out.println();
         System.out.println("--- 메뉴 등록 ---");
         System.out.println("메뉴명: ");
-        String foodname= sc.nextLine().;
+        String foodname= sc.nextLine();
 
 
     }
@@ -112,8 +123,12 @@ public class RestaurantMain {
             return;
         }
         OrderType type =types[choice-1];
+
         System.out.println("\n--- 주문 가능 메뉴 ---");
         printFoodList();
+
+        Map<Food,Integer> orderedFoods = new LinkedHashMap<>(); //음식과 수량 map
+        Order newOrder; //매장인지 배달인지
 
         if (type == OrderType.STORE){
             System.out.println("테이블 번호");
@@ -130,14 +145,113 @@ public class RestaurantMain {
             String address =sc.nextLine();
 
             inputFoods(orderedFoods);
-            newOrder = new DeliveryOrder(phone,address,or)
+            newOrder = new DeliveryOrder(phone,address,orderedFoods);
+
+        }
+        if (orderedFoods.isEmpty()){
+            System.out.println("주문한 메뉴가 없어 주문이 취소되었습니다.");
+            return;
         }
 
+        service.addorder(newOrder);
+        System.out.println("주문 완료");
+        System.out.println(newOrder);
 
     }
 
     //메뉴 번호와 수량을 반복 입력 받아 Map에 담는다
-    private void inputFoods(){}
+    private void inputFoods(Map<Food,Integer> orderedFoods){
+        while (true){
+            System.out.println("메뉴번호 (입력이 끝나면 Enter) : ");
+            String input = sc.nextLine();
+
+            if (input.isEmpty()){
+                return;
+            }
+
+            int foodNo;
+            try {
+                foodNo = Integer.parseInt(input);
+            }catch (NumberFormatException e){
+                System.out.println("숫자를 다시 입력 하세요 >");
+                continue;
+            }
+
+            Food food = service.findFood(foodNo);
+            if (food ==null){
+                System.out.println("없는 메뉴번호입니다.");
+                continue;
+            }
+
+            System.out.println("수량: ");
+            int quantity = readInt();
+
+            if (quantity<=0){
+                System.out.println("수량은 1 이상이어야 합니다.");
+                continue;
+            }
+            if (orderedFoods.containsKey(food)){
+                System.out.println("이미 주문한 메뉴입니다. 수량을 "
+                        + quantity + "개로 변경합니다.");
+            }
+            orderedFoods.put(food, quantity);
+
+        }
+
+    }//inputFoods end
+
+
+    //4.전체 주문 보기
+    private void showOrders(){
+        System.out.println("\n--- 전체 주문 ---");
+
+        ArrayList<Order> orders = service.getAllOder();
+        if (orders.isEmpty()) {
+            System.out.println("주문 내역이 없습니다.");
+            return;
+        }
+
+        for (Order order : orders) {
+            System.out.println(order);
+        }
+
+        System.out.println("총 " + orders.size() + "건");
+    }
+
+    //5. 매출현황
+    private void shoeSales(){
+        System.out.println("\n--- 매출 현황 ---");
+
+        int storeSales = service.getSalesTotal(OrderType.STORE);
+        int deliverySales = service.getSalesTotal(OrderType.DELIVERY);
+        int totalSales = service.getTotalSales();
+
+        System.out.println("매장 판매 합계 : " + storeSales + "원");
+        System.out.println("배달 판매 합계 : " + deliverySales + "원");
+        System.out.println("총 매출 합계   : " + totalSales + "원");
+
+
+    }
+    //0. 정산 및 종료(보고서 출력, 메뉴 저장 )
+    private void exit(){
+        String reportName = service.writeReport();
+
+        if (reportName == null) {
+            System.out.println("매출 보고서를 저장하지 못했습니다.");
+        } else {
+            System.out.println("매출 보고서를 " + reportName + " 파일로 저장했습니다.");
+        }
+
+        if (service.saveFoods()) {
+            System.out.println("메뉴 목록을 파일에 저장했습니다.");
+        } else {
+            System.out.println("메뉴 목록을 파일에 저장하지 못했습니다.");
+        }
+
+        System.out.println("프로그램을 종료합니다.");
+
+    }
+
 
 
 
