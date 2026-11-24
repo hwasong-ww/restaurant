@@ -1,6 +1,6 @@
 package dto;
 
-public class Food extends Order{
+public class Food {
     int foodNo;
     String foodName;
     int price;
