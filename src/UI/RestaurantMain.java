@@ -5,6 +5,7 @@ import dto.DeliveryOrder;
 import dto.Food;
 import dto.Order;
 import dto.StoreOrder;
+import Service.RestaurantService;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -26,7 +27,7 @@ public class RestaurantMain {
 
     }
     public void run(){
-        System.out.println();
+        System.out.println(service.loadFood());
         while (true){
             printMenu();
             System.out.println("메뉴 선택 > ");
@@ -44,6 +45,8 @@ public class RestaurantMain {
                 case 5:
                     shoeSales();
                 case 0:
+                    exit();
+                    return;
 
             }
         }//while end
@@ -80,6 +83,20 @@ public class RestaurantMain {
         System.out.println("메뉴명: ");
         String foodname= sc.nextLine();
 
+        if (foodname.isEmpty()) {
+            System.out.println("메뉴명을 입력해야 합니다.");
+            return;
+        }
+
+        System.out.print("가격 : ");
+        int price = readInt();if (price <= 0) {
+            System.out.println("가격은 1원 이상이어야 합니다.");
+            return;
+        }
+
+        Food food = new Food(foodname, price);
+        int foodNo = service.adddFood(food);
+        System.out.println("등록되었습니다. (메뉴번호: " + foodNo + ")");
 
     }
     //case 2메뉴 조회
@@ -242,7 +259,7 @@ public class RestaurantMain {
             System.out.println("매출 보고서를 " + reportName + " 파일로 저장했습니다.");
         }
 
-        if (service.saveFoods()) {
+        if (service.saveFood()) {
             System.out.println("메뉴 목록을 파일에 저장했습니다.");
         } else {
             System.out.println("메뉴 목록을 파일에 저장하지 못했습니다.");

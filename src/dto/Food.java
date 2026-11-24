@@ -5,6 +5,9 @@ public class Food {
     String foodName;
     int price;
 
+    private Food(){
+        
+    }
     public Food(String foodName,int price){
         this.foodName=foodName;
         this.price=price;
@@ -12,7 +15,7 @@ public class Food {
 
     @Override
     public String toString() {
-        return  foodNo + "." + foodName + ", " + price ;
+        return  foodNo + "." + foodName + ", " + price +"원";
     }
 
     public int getFoodNo() {
