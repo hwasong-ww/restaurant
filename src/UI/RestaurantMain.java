@@ -36,17 +36,25 @@ public class RestaurantMain {
             switch (menu){
                 case 1:
                     registerFood();
+                    break;
                 case 2:
                     showFood();
+                    break;
                 case 3:
                     order();
+                    break;
                 case 4:
                     showOrders();
+                    break;
                 case 5:
                     shoeSales();
+                    break;
                 case 0:
                     exit();
                     return;
+                default:
+                    System.out.println("잘못된 메뉴 번호 입니다. 다시 선택하세요.");
+                    break;
 
             }
         }//while end

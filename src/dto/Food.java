@@ -1,6 +1,8 @@
 package dto;
 
 public class Food {
+    private static final long serialVersionUID = 1L;
+
     int foodNo;
     String foodName;
     int price;
