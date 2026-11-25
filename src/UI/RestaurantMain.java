@@ -1,6 +1,7 @@
 package UI;
 
 import Service.RestaurantService;
+import Service.TestMenu;
 import dto.DeliveryOrder;
 import dto.Food;
 import dto.Order;
@@ -52,9 +53,18 @@ public class RestaurantMain {
                 case 0:
                     exit();
                     return;
-                default:
-                    System.out.println("잘못된 메뉴 번호 입니다. 다시 선택하세요.");
-                    break;
+                case 6:
+                    if (service.getAllFoods().isEmpty()){
+                        TestMenu.addTestFoods(service);
+                        System.out.println("테스트 메뉴 12개를 등록했습니다.");
+                        showFood();
+                    }
+                    else
+                        System.out.println("실패");
+
+                //default:
+                    //System.out.println("잘못된 메뉴 번호 입니다. 다시 선택하세요.");
+                    //break;
 
             }
         }//while end
@@ -70,6 +80,7 @@ public class RestaurantMain {
         System.out.println(" 4. 주문전체보기");
         System.out.println(" 5. 매출현황");
         System.out.println(" 0. 정산 및 종료");
+        System.out.println(" 6.테스트메뉴 입력");
         System.out.print("메뉴 선택 > ");
     }//printMenu 종료
 
@@ -89,7 +100,7 @@ public class RestaurantMain {
         System.out.println();
         System.out.println("--- 메뉴 등록 ---");
         System.out.println("메뉴명: ");
-        String foodname= sc.nextLine();
+        String foodname = sc.nextLine();
 
         if (foodname.isEmpty()) {
             System.out.println("메뉴명을 입력해야 합니다.");

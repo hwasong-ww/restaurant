@@ -5,7 +5,7 @@ public enum OrderType {
     DELIVERY("배달");
     private  final String label;
 
-    OrderType(String label){
+   private OrderType(String label){
         this.label=label;
 
     }

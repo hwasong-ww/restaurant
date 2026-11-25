@@ -1,11 +1,12 @@
 package dto;
 
 import java.util.Map;
+import java.util.StringJoiner;
 
 public abstract class Order {
-    int orderNo;
-    OrderType type;
-    Map<Food, Integer> orderedFoods;
+    private int orderNo;
+    private OrderType type;
+    private Map<Food, Integer> orderedFoods;
 
     public Order() {
 
@@ -30,11 +31,18 @@ public abstract class Order {
 
     @Override
     public String toString() {
-        return "주문 번호(" +orderNo+
-            ")" + "[" + type + "]"+
-                     orderedFoods +
-                '}';
+        StringJoiner foods = new StringJoiner(" / ");
+
+        for (Map.Entry<Food, Integer> entry : orderedFoods.entrySet()) {
+            Food food = entry.getKey();
+            foods.add(food.getFoodName() + " " + food.getPrice() + "원 "
+                    + entry.getValue() + "개");
+        }
+
+        return "주문번호(" + orderNo + "번) [" + type.getLabel() + "] "
+                + foods + " (합계 " + getTotalPrice() + "원)";
     }
+
 
     public int getOrderNo() {
         return orderNo;
