@@ -55,7 +55,7 @@ public class RestaurantService {
 
    }
 
-   //메뉴 목록 전체를 파일에 저장
+   //메뉴 목록 전체를 파일에 저장-> 꺼도 사라지지 않게
    public boolean saveFood(){
        try (ObjectOutputStream output =
                     new ObjectOutputStream(Files.newOutputStream(Path.of(FILE_NAME)))) {

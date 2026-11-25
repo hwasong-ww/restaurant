@@ -62,10 +62,6 @@ public class RestaurantMain {
                     else
                         System.out.println("실패");
 
-                //default:
-                    //System.out.println("잘못된 메뉴 번호 입니다. 다시 선택하세요.");
-                    //break;
-
             }
         }//while end
 
